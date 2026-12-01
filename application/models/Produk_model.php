@@ -6,12 +6,18 @@ class Produk_model extends CI_Model
 
     private $_table = "produk";
 
-    public function get_all()
+    public function get_all($kategori_id = null, $search = null)
     {
         $this->db->select('produk.id_produk, produk.nama as pd_nama, produk.stok,
             produk.deskripsi, produk.harga, kategori.nama as kt_nama');
         $this->db->from($this->_table);
         $this->db->join('kategori', 'kategori.id_kategori = produk.id_kategori');
+        if (!empty($kategori_id)) {
+            $this->db->where('produk.id_kategori', $kategori_id);
+        }
+        if (!empty($search)) {
+            $this->db->like('produk.nama', $search);
+        }
         $query = $this->db->get();
         return $query->result_array();
     }

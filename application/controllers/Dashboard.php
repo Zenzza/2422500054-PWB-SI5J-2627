@@ -13,8 +13,10 @@ class Dashboard extends CI_Controller {
 
     public function index()
     {
+        $kategori_id = $this->input->get('kategori');
+        $search = $this->input->get('search');
         $data['gambar_model'] = $this->produk_gambar_model;
-        $data['list_produk'] = $this->produk_model->get_all();
+        $data['list_produk'] = $this->produk_model->get_all($kategori_id, $search);
         $this->load->view('ecom/template/header', $data);
         $this->load->view('ecom/template/carousel');
         $this->load->view('ecom/home', $data);

@@ -4,19 +4,25 @@
         top: 8px;
         right: 16px;
     }
+
+    .catalog-img {
+        height: 350px;
+        object-fit: cover;
+        object-position: center;
+    }
 </style>
 <div class="container mb-3">
     <div class="row row-cols-1 row-cols-sm-2 row-cols-md-4 g-4">
 
         <?php foreach ($list_produk as $key => $value) : ?>
             <div class="col">
-                <div class="card shadow-sm">
+                <div class="card shadow-sm h-100">
                     <?php
                     $gambar = $gambar_model->get_by_produk_id($value['id_produk']);
                     ?>
                     <a href="<?= base_url('produk/') . $value['id_produk'] ?>">
                         <img src="<?= base_url('uploads') ?>/produk/<?= $gambar[0]['nama_gambar']; ?>"
-                        class="d-block w-100" alt="...">
+                        class="d-block w-100 card-img-top catalog-img" alt="...">
                     </a>
                     <div class="card-body">
                         <a href="<?= base_url('produk/') . $value['id_produk'] ?>">

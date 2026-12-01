@@ -7,7 +7,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <meta name="description" content="" />
     <meta name="author" content="" />
-    <title>Dashboard - Title</title>
+    <title>ZenHUB</title>
     <!-- <link href="https://cdn.jsdelivr.net/npm/simple-datatables@latest/dist/style.css" rel="stylesheet" /> -->
     <link href="<?= base_url() ?>assets/css/styles.css" rel="stylesheet" />
     <script src="<?= base_url() ?>assets/plugins/fontawesome/js/all.js" crossorigin="anonymous"></script>
@@ -20,28 +20,30 @@
 
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-2" aria-label="Eighth navbar example">
         <div class="container">
-            <a class="navbar-brand" href="#">Title</a>
+            <a class="navbar-brand" href="<?= base_url() ?>">ZenHUB</a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsExample07" aria-controls="navbarsExample07" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
 
             <div class="collapse navbar-collapse" id="navbarsExample07">
+                <?php $menu_kategori = $this->db->get('kategori')->result_array(); ?>
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     <li class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                        <a class="nav-link <?= ($this->uri->segment(1) == '' || $this->uri->segment(1) == 'dashboard') ? 'active' : '' ?>" aria-current="page" href="<?= base_url() ?>">Home</a>
                     </li>
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" aria-expanded="false">Kategori</a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#">Action</a></li>
-                            <li><a class="dropdown-item" href="#">Another action</a></li>
-                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            <li><a class="dropdown-item" href="<?= base_url() ?>">Semua Kategori</a></li>
+                            <?php foreach ($menu_kategori as $kat) : ?>
+                                <li><a class="dropdown-item" href="<?= base_url('?kategori=' . $kat['id_kategori']) ?>"><?= html_escape($kat['nama']) ?></a></li>
+                            <?php endforeach ?>
                         </ul>
                     </li>
                 </ul>
-                <form role="search" class="me-3">
-                    <input class="form-control" type="search" placeholder="Search" aria-label="Search">
-              </form>
+                <form role="search" class="me-3" action="<?= base_url() ?>" method="get">
+                    <input class="form-control" type="search" name="search" value="<?= html_escape($this->input->get('search') ?? '') ?>" placeholder="Search" aria-label="Search">
+                </form>
 
             <?php if ($this->session->has_userdata('pelanggan_login')) : ?>
             <div class="text-end">
