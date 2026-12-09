@@ -27,8 +27,7 @@
                                 <th scope="col">Produk</th>
                                 <th scope="col">Harga</th>
                                 <th scope="col">Jumlah</th>
-                                <th scope="col">Total</th>
-                                <th scope="col">Aksi</th>
+                                <th scope="col">Subtotal</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -43,26 +42,34 @@
                                             </div>
                                         </div>
                                     </td>
-                                    <td>Rp <?= number_format($item['harga'] ?? 0) ?></td>
+                                    <td>Rp <?= number_format($item['harga'] ?? 0, 0, ',', '.') ?></td>
                                     <td>
                                         <span><?= $item['jumlah'] ?></span>
                                     </td>
-                                    <td>Rp <?= number_format(($item['harga'] ?? 0) * $item['jumlah']) ?></td>
-                                    <td>
-                                        <button class="btn btn-secondary btn-sm" disabled>Pembayaran</button>
-                                    </td>
+                                    <td>Rp <?= number_format(($item['harga'] ?? 0) * $item['jumlah'], 0, ',', '.') ?></td>
                                 </tr>
                             <?php endforeach; ?>
                             <tr class="table-light">
                                 <td colspan="3" class="text-end"><strong>Total Pesanan:</strong></td>
-                                <td><strong>Rp <?= number_format($order['total_pesanan']) ?></strong></td>
-                                <td>
-                                    <button class="btn btn-success btn-sm" disabled>Pembayaran</button>
-                                </td>
+                                <td><strong>Rp <?= number_format($order['total_pesanan'], 0, ',', '.') ?></strong></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
+            </div>
+            <div class="card-footer text-end">
+                <?php if (isset($order['status_pembayaran']) && $order['status_pembayaran'] === 'Bayar'): ?>
+                    <button type="button" class="btn btn-secondary btn-sm" disabled>
+                        <i class="fas fa-check-circle"></i>
+                        Sudah Bayar
+                    </button>
+                <?php else: ?>
+                    <a href="<?= base_url('pembayaran/' . $order['id_pesanan']) ?>"
+                        class="btn btn-success btn-sm">
+                        <i class="fas fa-money-bill-wave"></i>
+                        Bayar Pesanan
+                    </a>
+                <?php endif; ?>
             </div>
         </div>
     <?php endforeach; ?>

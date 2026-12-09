@@ -12,6 +12,7 @@ class Pesanan_controller extends CI_Controller
         $this->load->model('produk_gambar_model');
         $this->load->model('pesanan_model');
         $this->load->model('pesanan_produk_model');
+        $this->load->model('pembayaran_model');
         if (!$this->session->has_userdata('pelanggan_login')) {
             redirect('login');
             die;
@@ -44,6 +45,8 @@ class Pesanan_controller extends CI_Controller
                 }
             }
             $item['produk'] = $produk_data;
+            $pembayaran = $this->pembayaran_model->get_by_pesanan($id_pesanan);
+            $item['status_pembayaran'] = $pembayaran ? $pembayaran['status'] : 'Menunggu Pembayaran';
             $data['pesanan'][] = $item;
         }
         $this->load->view('ecom/template/header');
